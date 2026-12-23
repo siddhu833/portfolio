@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Siddhardhareddy Duggu</title>
+<meta name="claude:search" content="Personal portfolio of an RTL and FPGA design student. The top of the page is a working serial link: type a message, flip bits, and see ECC and CRC react. Below are hardware projects with measured results, experience, skills, certificates and contact links. Styled as a live green circuit board with gold traces, a running clock and blinking LEDs; menu items open their details in place.">
+<meta name="description" content="Siddhardhareddy Duggu, RTL and FPGA design. Verilog projects in MIPI CSI-2, AXI4, clock domain crossing and serial links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Circuit board: green solder mask, gold copper, white silkscreen, red LEDs */
+:root{color-scheme:dark;--mask:#07402f;--deep:#042a1f;--up:#0c5540;--gold:#f2bd4e;--silk:#f4f8f2;--led:#ff4a36;--off:#5a1d16;--line:#f4f8f238;--hit:#ff4a3640}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--mask);color:var(--silk);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--gold)}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px);margin-bottom:clamp(24px,3vw,44px)}
+h3{font-size:23px;line-height:1.2;font-weight:700}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px,calc(50vw - 620px))}
+.sun{background:var(--deep)}
+
+/* menu: details open in place */
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:2px solid var(--gold)}
+nav{display:flex;gap:0 30px;padding-inline:max(5vw,16px,calc(50vw - 620px))}
+nav a{position:relative;display:flex;align-items:center;min-height:56px;padding-top:8px;font-weight:600;text-decoration:none}
+nav a::before{content:"";position:absolute;top:9px;left:0;width:18px;height:6px;border-radius:2px;background:var(--off)}
+nav a:hover::before,nav a[aria-expanded=true]::before{background:var(--led);box-shadow:0 0 10px var(--led)}
+nav a[aria-expanded=true]{color:var(--gold)}
+#panel{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;background:var(--up);border-block:2px solid var(--gold);padding-block:28px 24px;box-shadow:0 18px 30px #0009}
+#panel[hidden]{display:none}
+#panel .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px}
+#panel .grid b{display:block;font-size:26px;line-height:1.1;color:var(--gold)}#panel h3{font-size:18px;margin-block:4px}
+#panel p{font-size:15px;line-height:1.45}#panel dl{font-size:15px}
+#panel .more{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:600}
+#panel .cert li{padding-block:9px;font-size:15px}
+
+/* hero board */
+.intro{display:grid;grid-template-columns:1fr 1.1fr;gap:28px 56px;align-items:center}
+.band.top{padding-block:clamp(26px,3vw,44px) 0}
+.intro p{font-size:19px;line-height:1.45;margin-top:18px}
+#board,#timing{display:block;width:100%;height:auto}
+#timing{margin-top:22px}
+svg text{fill:var(--silk);font:600 14px Archivo,Arial,sans-serif}
+.tr{fill:none;stroke:var(--gold);stroke-width:3;opacity:.5}.tr.on{opacity:1}
+.run{fill:none;stroke:#fff6d8;stroke-width:4;stroke-linecap:round;stroke-dasharray:6 94;animation:run 1.6s linear infinite}
+@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.pad{fill:var(--gold)}.via{fill:var(--mask);stroke:var(--gold);stroke-width:3}
+.lamp{fill:var(--off)}.lamp.on{fill:var(--led)}.halo{fill:var(--led);opacity:0}.halo.on{opacity:.28}
+.clk{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px;font-size:15px}
+.clk label{display:flex;gap:10px;align-items:center;min-height:44px}
+input[type=range]{accent-color:var(--gold);width:130px;height:44px}
+
+/* link demo */
+.band.send{padding-block:clamp(26px,3vw,40px) 0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+.ctl label{font-weight:600;display:grid;gap:6px;flex:0 1 300px}
+#msg{font:500 18px 'JetBrains Mono',monospace;height:48px;padding:0 14px;border:2px solid var(--gold);border-radius:0;background:var(--deep);color:var(--silk);width:100%}
+button{font:600 16px Archivo,Arial,sans-serif;cursor:pointer;color:inherit}
+.reset{height:46px;padding:0 20px;background:none;border:2px solid var(--gold)}.reset:hover{background:var(--gold);color:var(--deep)}
+.ctl p{flex:1 1 260px;font-size:16px}
+.scope{overflow-x:auto;margin-top:22px;background:#021a13;border-block:2px solid var(--gold);scrollbar-color:var(--gold) #021a13}
+.scope svg{display:block}
+.scope .run{stroke-dasharray:3 97;animation-duration:7s;stroke-width:5}
+.words{display:flex;width:max-content}
+.word{width:112px;flex:none;border-left:1px solid var(--line);padding:8px 0 14px;font-size:14px;line-height:1.35}
+.word>*{padding-left:8px}.word b{display:block;font:700 19px 'JetBrains Mono',monospace;color:var(--gold)}
+.bits{display:grid;grid-template-columns:repeat(4,24px);margin-top:8px}
+.bits button{width:24px;height:34px;padding:0;border:0;background:none;font:500 15px 'JetBrains Mono',monospace}
+.bits button:hover{background:var(--up)}.bits .hit{background:var(--led)!important;color:#1c0300;font-weight:700}
+.band.rx{background:var(--gold);color:#12200f;padding-block:22px;display:grid;grid-template-columns:1fr 1.4fr;gap:8px 40px;align-items:center}
+.rx output{font:700 clamp(21px,3vw,30px)/1.25 'JetBrains Mono',monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* projects */
+.lifi{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+.lifi h3{font-size:clamp(25px,3vw,32px);margin-bottom:14px}.lifi p+p{margin-top:14px}
+.lifi .big{font-size:clamp(46px,7vw,86px);font-stretch:112%;font-weight:750;line-height:1;letter-spacing:-.04em;color:var(--gold)}
+.lifi .big+p{font-size:20px;margin-top:10px}
+.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);margin-block:40px 32px;gap:10px}
+.path li{position:relative;background:var(--deep);border:2px solid var(--gold);padding:26px 11px 14px;font-size:15px;line-height:1.35}.path li b{display:block;font-size:16px;margin-bottom:4px}
+.path li::before{content:"";position:absolute;top:10px;left:11px;width:18px;height:7px;border-radius:2px;background:var(--off)}
+.path li.lit::before{background:var(--led);box-shadow:0 0 12px var(--led)}.path li.lit{background:var(--up)}
+.row{position:relative;display:grid;grid-template-columns:200px 1fr 1fr;gap:12px 44px;padding-block:32px;border-top:2px solid #f2bd4e80}
+.row::before{content:"";position:absolute;top:-3px;left:0;width:44px;height:4px;border-radius:2px;background:#fff6d8;animation:slide 6s linear infinite}
+.row:nth-of-type(even)::before{animation-direction:reverse}
+@keyframes slide{to{left:calc(100% - 44px)}}
+.row:first-of-type{margin-top:clamp(40px,5vw,72px)}
+.fig{font-size:42px;font-stretch:108%;font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--gold)}
+.fig small{display:block;font:500 15px/1.4 Archivo,Arial,sans-serif;letter-spacing:0;color:var(--silk);margin-top:8px}
+.row h3{margin-bottom:8px}.row div p+p{margin-top:8px}.row ul{padding-left:18px}.row li+li{margin-top:6px}.row li::marker{color:var(--gold)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.job+.job{margin-top:30px}.job p{margin-top:6px}.when{font-weight:600;color:var(--gold)}
+dl div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding-block:13px;border-top:1px solid var(--line)}dt{font-weight:700}
+.cert{list-style:none;padding:0;columns:2;column-gap:64px}.cert li{break-inside:avoid;padding-block:14px;border-top:1px solid var(--line)}.cert b{display:block}
+.contact{background:var(--gold);color:#12200f}.contact a{text-decoration-color:currentColor}.contact :focus-visible{outline-color:#12200f}
+.mail{display:inline-block;margin-bottom:24px;font-size:clamp(18px,3.4vw,38px);font-weight:700;overflow-wrap:anywhere}
+.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 44px}
+.links a{display:inline-flex;min-height:44px;align-items:center;font-size:20px;font-weight:600}
+#panel .mail{font-size:clamp(18px,2.6vw,28px);margin-bottom:8px}
+
+.halt .run,.halt .row::before{animation-play-state:paused}
+@media(max-width:900px){.path{grid-template-columns:1fr 1fr}.path li:last-child{grid-column:1/-1}.row{grid-template-columns:1fr 1fr}.row .fig{grid-column:1/-1}#panel .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.intro,.lifi,.row,.two,.band.rx{grid-template-columns:minmax(0,1fr)}.cert{columns:1}dl div{grid-template-columns:minmax(0,1fr)}.intro p{font-size:17px}nav{gap:0;justify-content:space-between}nav a{font-size:14px}}
+@media(max-width:480px){#panel .grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="bar">
+ <nav aria-label="Main"><a href="#projects" data-v="projects">Projects</a><a href="#experience" data-v="experience">Experience</a><a href="#certificates" data-v="certificates">Certificates</a><a href="#contact" data-v="contact">Contact</a><a href="resume.pdf" data-v="resume">Resume</a></nav>
+ <div class="band" id="panel" role="region" aria-label="Menu details" hidden></div>
+</div>
+<header class="sun">
+ <div class="band top">
+  <div class="intro"><div><h1>Siddhardhareddy Duggu</h1>
+  <p>I design and verify digital hardware in Verilog: camera interfaces, AXI systems and serial links on FPGA. Final-year ECE student at IIIT Manipur, graduating in 2027.</p>
+  <svg id="timing" viewBox="0 0 494 128" role="img" aria-label="Live timing diagram of the clock and the three lowest counter bits"></svg></div>
+  <div><svg id="board" viewBox="0 0 560 342" role="img" aria-label="Circuit board: a clock drives an 8-bit counter chip that lights eight LEDs"></svg>
+  <div class="clk"><button class="reset" id="stop" type="button">Stop clock</button><label for="hz">Speed <input id="hz" type="range" min="1" max="8" value="2"><span id="hzv">2 Hz</span></label></div></div></div>
+ </div>
+ <div class="band send">
+  <div class="ctl"><label for="msg">Send a message over the link<input id="msg" maxlength="16" value="Hello" autocomplete="off" spellcheck="false"></label>
+  <button class="reset" id="reset" type="button">Clear errors</button>
+  <p>A browser model of the kind of link I built for my Li-Fi project: standard MIPI CSI-2 checks, sent as 8b/10b. Click any bit below to corrupt it and see what the receiver does.</p></div>
+ </div>
+ <div class="scope" tabindex="0" role="region" aria-label="Line signal and packet bytes, scrolls sideways"><svg id="wave" height="112" role="img" aria-label="8b/10b encoded line signal"></svg><div class="words" id="words"></div></div>
+ <div class="band rx"><output id="got" for="msg"></output><p id="why" aria-live="polite"></p></div>
+</header>
+<main>
+<section class="band" id="projects"><h2>Projects</h2>
+ <div class="lifi">
+  <div><p class="big">30,412,800</p><p>pixels sent from one ZedBoard to another at 50 Mb/s, with 0 mismatches across all 300 video frames.</p></div>
+  <div><h3>Li-Fi video link with MIPI CSI-2 framing</h3>
+  <p>Final-year project, 2026, with K F A Manohar, guided by Dr. Dilip Singh. I designed and verified all the RTL. Manohar built the embedded half: Zynq integration, DMA, Vitis software and board bring-up.</p>
+  <p><a href="https://github.com/siddhu833/MIPI-Based-LiFi-Transmission">Code on GitHub</a></p></div>
+ </div>
+ <ol class="path"><li><b>CSI-2 packets</b>Header with ECC, payload, CRC-16</li><li><b>Framer</b>Start, end and idle symbols</li><li><b>8b/10b encoder</b>DC balance, then serialised</li><li class="wire"><b>One wire</b>50 Mb/s, no clock sent</li><li><b>Clock recovery</b>4× oversampling, comma alignment</li><li><b>Async FIFOs</b>Gray-pointer clock crossings</li><li><b>Checker</b>ECC, CRC, pixels to DMA</li></ol>
+ <div class="two">
+  <p>In simulation, clock recovery stayed bit-exact with ±0.5% clock offset and 1 ns of edge jitter. Both complete designs meet timing on a Zynq-7020 using under 5% of its LUTs.</p>
+  <p><b>Not done yet:</b> the boards were joined by a jumper wire carrying the bitstream that would drive an LED. The optical front end still has to be built and tested, and the receiver needs packet-level resynchronisation after a bit error.</p>
+ </div>
+
+ <article class="row"><p class="fig">591,542<small>pixels through simulation, 0 errors</small></p><div><h3>MIPI CSI-2 receiver to AXI4-Stream bridge</h3><p>Checks and corrects packet headers, validates the payload CRC as it streams, and crosses from a 100 MHz byte clock to a 150 MHz AXI clock.</p><p><a href="https://github.com/siddhu833/MIPI-CSI2-RX">CSI-2 receiver code on GitHub</a></p></div><ul><li>JasperGold CDC and RDC findings taken from 504 to 0 open, with 5 reviewed waivers</li><li>FIFO pointer Gray coding formally proven</li><li>341 LUTs and 384 flip-flops on xc7z020, timing met</li></ul></article>
+
+ <article class="row"><p class="fig">305<small>checks passed, 0 protocol violations</small></p><div><h3>AXI4-Full master and slave</h3><p>Burst master and memory slave across all five channels, with FIXED, INCR and WRAP bursts, up to 256 beats for INCR, plus byte strobes and back-pressure.</p></div><ul><li>Reads and writes run concurrently</li><li>Planted bugs to prove the testbench catches them</li><li>100 MHz on xc7z020 with 3.9 ns of slack, 1,574 LUTs</li></ul></article>
+
+ <article class="row"><p class="fig">1,812<small>checks passed, 0 errors</small></p><div><h3>APB to SPI master</h3><p>A register-programmable SPI master behind a zero-wait APB slave, with double buffering, interrupts and a programmable baud rate.</p></div><ul><li>All 4 SPI modes, MSB or LSB first</li><li>Checked against an independent SPI slave model in two simulators</li><li>89 LUTs, 72 flip-flops, no latches</li></ul></article>
+
+ <article class="row"><p class="fig">480 MS/s<small>from a 120 MHz clock</small></p><div><h3>FIR sample-rate converter</h3><p>Decimates a 16-bit stream by 3, then interpolates by 12. Four parallel output lanes carry a rate that one sample per clock cannot.</p></div><ul><li>Two 51-tap filters on Xilinx FIR Compiler</li><li>Bit-exact against a Python golden model: 5,200 output samples, 0 mismatches</li></ul></article>
+
+ <article class="row"><p class="fig">21.9%<small>less power than the conventional version</small></p><div><h3>Low-power ALU in reversible logic</h3><p>A 1-bit add-subtract ALU built from Feynman and Peres gates, compared with a standard-gate design. Paper written with Eluva Sreevenkat and H Manas Singh.</p></div><ul><li>1,188 nW against 1,522 nW in power analysis</li><li>Three Feynman and two Peres gates, quantum cost 11</li></ul></article>
+</section>
+
+<section class="band sun" id="experience"><h2>Experience and skills</h2><div class="two">
+ <div>
+  <div class="job"><h3>Digital Design Intern, Modernize Chip Solutions</h3><p class="when">Hyderabad, December 2025 to March 2026</p><p>Trained on APB, AXI and AXI4-Stream, then studied the MIPI CSI-2 specification and built synthetic packets to test receivers. In error-injection tests, all 30 single-bit header errors were corrected and all 435 double-bit ones detected.</p></div>
+  <div class="job"><h3>VLSI Design Trainee, Maven Silicon</h3><p class="when">Remote, November 2025 to November 2026</p><p>Structured training in digital design, HDL, simulation and synthesis.</p></div>
+  <div class="job"><h3>B.Tech, Electronics and Communication Engineering</h3><p class="when">IIIT Manipur, 2023 to 2027</p></div>
+ </div>
+ <dl><div><dt>Languages</dt><dd>Verilog, SystemVerilog, Python, C, C++, Perl, Tcl</dd></div><div><dt>Tools</dt><dd>Vivado, ModelSim/Questa, JasperGold, SpyGlass, Linux</dd></div><div><dt>Protocols</dt><dd>AXI4, AXI4-Stream, APB, SPI, MIPI CSI-2</dd></div><div><dt>Design</dt><dd>FSMs, synchronous and asynchronous FIFOs, pipelining, 8b/10b, ECC, CRC</dd></div><div><dt>Sign-off checks</dt><dd>Lint, CDC, RDC, static timing analysis</dd></div><div><dt>Hardware</dt><dd>ZedBoard (Zynq-7020)</dd></div></dl>
+</div></section>
+
+<section class="band" id="certificates"><h2>Certificates</h2><ul class="cert">
+ <li><b>SoC Verification, 75-hour online lab</b>Arm Education and NIELIT Calicut, September 2025</li>
+ <li><b>System Design Through Verilog</b>NPTEL, 8 weeks, July to September 2025</li>
+ <li><b>Computer Architecture and Organization</b>NPTEL, 12 weeks, July to October 2025</li>
+ <li><b>Arduino training, scored 95%</b>Spoken Tutorial, IIT Bombay, September 2025</li>
+ <li><b>Scilab training</b>Spoken Tutorial, IIT Bombay, February 2025</li>
+ <li><b>Verification using Questasim, webinar</b>CoreEL Technologies and Siemens EDA, January 2026</li>
+</ul></section>
+</main>
+<footer class="band contact" id="contact"><h2>Looking for RTL and FPGA design roles</h2>
+ <a class="mail" href="mailto:duggusiddhardhareddy8@gmail.com">duggusiddhardhareddy8@gmail.com</a>
+ <ul class="links"><li><a href="tel:+917780698060">+91 77806 98060</a></li><li><a href="resume.pdf">Resume (PDF)</a></li><li><a href="https://www.linkedin.com/in/siddhardhareddy-duggu-995296305/">LinkedIn</a></li><li><a href="https://github.com/siddhu833">GitHub</a></li></ul>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i), W=112, hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
+
+// MIPI CSI-2 header ECC: six parity bits over data type + word count (24 bits)
+const P=[[0,1,2,4,5,7,10,11,13,16,20,21,22,23],[0,1,3,4,6,8,10,12,14,17,20,21,22,23],[0,2,3,5,6,9,11,12,15,18,20,21,22],[1,2,3,7,8,9,13,14,15,19,20,21,23],[4,5,6,7,8,9,16,17,18,19,20,22,23],[10,11,12,13,14,15,16,17,18,19,21,22,23]];
+const ecc=h=>P.reduce((e,p,i)=>e|p.reduce((x,b)=>x^(h>>b&1),0)<<i,0);
+// MIPI CSI-2 payload CRC-16: x^16+x^12+x^5+1, seed 0xFFFF, least significant bit first
+const crc=a=>{let c=0xffff;for(const v of a){c^=v;for(let i=0;i<8;i++)c=c&1?c>>1^0x8408:c>>1}return c};
+
+// 8b/10b encoder, codes listed for negative running disparity
+const S6='100111 011101 101101 110001 110101 101001 011001 111000 111001 100101 010101 110100 001101 101100 011100 010111 011011 100011 010011 110010 001011 101010 011010 111010 110011 100110 010110 110110 001110 101110 011110 101011'.split(' '),
+ S4='1011 1001 0101 1100 1101 1010 0110 1110'.split(' '),K={'K28.5':'0011111010','K27.7':'1101101000','K29.7':'1011101000'};
+const ones=s=>s.split('1').length-1,inv=s=>s.replace(/./g,c=>1-c);
+const enc=(v,rd)=>{const x=v&31,y=v>>5;let a=S6[x];const ua=ones(a)!==3;if(rd>0&&(ua||x===7))a=inv(a);if(ua)rd=-rd;
+ let b=y===7&&(rd<0?[17,18,20]:[11,13,14]).includes(x)?'0111':S4[y];const ub=ones(b)!==2;if(rd>0&&(ub||y===3))b=inv(b);if(ub)rd=-rd;return[a+b,rd]};
+const encK=(k,rd)=>{let c=K[k];const u=ones(c)!==5;if(rd>0)c=inv(c);return[c,u?-rd:rd]};
+
+const pack=m=>{const d=[...m].map(c=>c.charCodeAt(0)),h=0x2a|d.length<<8,c=crc(d);return[0x2a,d.length,0,ecc(h),...d,c&255,c>>8]};
+const receive=(b,sent)=>{let h=b[0]|b[1]<<8|b[2]<<16;const s=ecc(h)^(b[3]&63);let fix=false;
+ if(s){let k=-1;for(let i=0;i<24;i++)if(ecc(1<<i)===s)k=i;
+  if(k>=0){h^=1<<k;fix=true}else if(ones(s.toString(2))===1)fix=true;
+  else return['(packet dropped)','The header has more than one bad bit. ECC can detect that but not repair it, so the receiver drops the packet.']}
+ if(h!==(sent[0]|sent[1]<<8|sent[2]<<16))return['(wrong header)','Three or more bad header bits can look like something else. A 6-bit ECC only guarantees correcting one and detecting two.'];
+ const d=b.slice(4,-2),t=d.map(v=>v>31&&v<127?String.fromCharCode(v):'\u00b7').join('')||'(empty)',ok=crc(d)===(b.at(-2)|b.at(-1)<<8);
+ return[t,(fix?'ECC found one bad bit in the header and corrected it. ':'')+(ok?(fix?'The message is intact.':'Header and CRC both check out. The message arrived intact.'):'The CRC does not match, so the receiver flags this line as damaged. CRC detects errors but cannot repair them.')]};
+
+let flips=new Set(['1.5']);
+const draw=()=>{const sent=pack($('msg').value),b=sent.map((v,i)=>{for(let k=0;k<8;k++)if(flips.has(i+'.'+k))v^=1<<k;return v}),n=b.length;
+ const name=i=>i===0?'Data type':i<3?'Word count':i===3?'ECC':i>=n-2?'CRC':'Data \u201c'+$('msg').value[i-4]+'\u201d';
+ const w=[{k:'K28.5',l:'Idle'},{k:'K27.7',l:'Start'},...b.map((v,i)=>({v,i,l:name(i)})),{k:'K29.7',l:'End'},{k:'K28.5',l:'Idle'}];
+ let rd=-1,bits='';for(const o of w){let c;[c,rd]=o.k?encK(o.k,rd):enc(o.v,rd);bits+=c}
+ const u=W/10,y=c=>c==='1'?22:90;let d='M0 '+y(bits[0]);[...bits].forEach((c,i)=>d+=`V${y(c)}H${((i+1)*u).toFixed(1)}`);
+ const s=$('wave');s.setAttribute('width',w.length*W);
+ s.innerHTML=w.map((o,i)=>(o.i!==undefined&&b[o.i]!==sent[o.i]?`<rect x="${i*W}" width="${W}" height="112" fill="var(--hit)"/>`:'')+`<path d="M${i*W+.5} 0V112" stroke="var(--line)"/>`).join('')+`<path d="${d}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linejoin="round"/><path class="run" pathLength="100" d="${d}"/>`;
+ $('words').replaceChildren(...w.map(o=>{const e=document.createElement('div');e.className='word';const l=document.createElement('span'),v=document.createElement('b');l.textContent=o.l;v.textContent=o.k||hex(o.v);l.style.display='block';e.append(l,v);
+  if(!o.k){const g=document.createElement('div');g.className='bits';for(let k=7;k>=0;k--){const t=document.createElement('button'),id=o.i+'.'+k;t.type='button';t.dataset.id=id;t.textContent=o.v>>k&1;t.setAttribute('aria-pressed',flips.has(id));t.setAttribute('aria-label',`${o.l}, bit ${k}, value ${o.v>>k&1}`);if(flips.has(id))t.className='hit';g.append(t)}e.append(g)}return e}));
+ const[r,why]=receive(b,sent);$('got').textContent='Received: '+r;$('why').textContent=why};
+$('words').addEventListener('click',e=>{const id=e.target.dataset.id;if(!id)return;flips.has(id)?flips.delete(id):flips.add(id);draw();document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
+$('msg').addEventListener('input',e=>{const c=e.target.value.replace(/[^ -~]/g,'');if(c!==e.target.value)e.target.value=c;flips.clear();draw()});
+$('reset').addEventListener('click',()=>{flips.clear();draw()});
+draw();
+}
+</script>
+<script>
+{
+const $ = i => document.getElementById(i), all = s => [...document.querySelectorAll(s)];
+
+/* ---- the board: oscillator -> counter chip -> 8 LEDs ---- */
+const trace = (d, c = '') => `<path class="tr ${c}" d="${d}"/><path class="run" pathLength="100" d="${d}"/>`;
+let g = trace('M104 180H190');
+for (let i = 0; i < 5; i++) g += trace(`M${215 + i * 30} 0V${20 + i * 4}L${221 + i * 27} ${26 + i * 4}V110`);
+for (let i = 0; i < 6; i++) g += trace(`M${208 + i * 27} 250V318`) + `<rect class="pad" x="${198 + i * 27}" y="316" width="20" height="26"/>`;
+for (let i = 0; i < 8; i++) {                       // LED traces fan out without crossing
+  const p = 125 + i * 15.7, y = 40 + i * 40, x = 382 + Math.min(i, 7 - i) * 9;
+  g += `<path class="tr q${i}" d="M360 ${p}H${x}L${x + Math.abs(y - p)} ${y}H496"/><rect class="pad" x="360" y="${p - 4}" width="12" height="8"/>`
+     + `<ellipse class="halo q${i}" cx="510" cy="${y}" rx="27" ry="19"/><rect class="pad" x="490" y="${y - 9}" width="40" height="18"/><rect class="lamp q${i}" x="497" y="${y - 9}" width="26" height="18" rx="2"/><text x="536" y="${y + 5}">D${i}</text>`;
+}
+for (let i = 0; i < 8; i++) g += `<rect class="pad" x="178" y="${121 + i * 15.7}" width="12" height="8"/>`;
+g += `<rect x="28" y="156" width="76" height="48" rx="8" fill="#c9d0cc"/><rect x="34" y="162" width="64" height="36" rx="5" fill="#e6ebe8"/><text x="66" y="185" text-anchor="middle" style="fill:#12200f">CLK</text>
+<circle class="via" cx="146" cy="60" r="7"/><circle class="via" cx="60" cy="290" r="7"/><circle class="via" cx="120" cy="320" r="7"/><circle class="via" cx="60" cy="50" r="7"/>
+<rect x="190" y="110" width="170" height="140" rx="4" fill="#0b0f0d"/><path d="M190 114a4 4 0 0 1 4-4H356a4 4 0 0 1 4 4" fill="none" stroke="#56605b" stroke-width="2"/><circle cx="206" cy="126" r="5" fill="#39413d"/>
+<text x="275" y="164" text-anchor="middle">8-bit counter</text><text id="count" x="275" y="205" text-anchor="middle" style="font:700 34px 'JetBrains Mono',monospace;fill:var(--gold)"></text>`;
+$('board').innerHTML = g;
+
+/* ---- one clock drives the LEDs, timing diagram and signal path ---- */
+let half = 2 * 0xA6, timer = 0;
+const steps = all('.path li'), names = ['CLK', 'Q0', 'Q1', 'Q2'];
+const show = () => {
+  const n = half >> 1 & 255;
+  for (let i = 0; i < 8; i++) for (const e of all('.q' + i)) e.classList.toggle('on', !!(n >> i & 1));
+  $('count').textContent = n.toString(16).toUpperCase().padStart(2, '0') + 'h';
+  steps.forEach((e, i) => e.classList.toggle('lit', i === (half >> 1) % steps.length));
+  $('timing').innerHTML = names.map((t, r) => {     // the last 32 half-cycles, newest at the right
+    let d = '';
+    for (let k = 0; k < 32; k++) {
+      const h = half - 31 + k, v = r ? h >> r & 1 : h & 1 ^ 1, y = r * 32 + (v ? 6 : 24);
+      d += (k ? 'V' + y : 'M44 ' + y) + 'H' + (44 + (k + 1) * 14);
+    }
+    return `<text x="0" y="${r * 32 + 20}">${t}</text><path d="${d}" fill="none" stroke="${r ? 'var(--gold)' : 'var(--led)'}" stroke-width="2.5"/>`;
+  }).join('');
+};
+const run = on => {
+  clearInterval(timer); timer = 0;
+  if (on) timer = setInterval(() => { if (!document.hidden) { half++; show(); } }, 500 / $('hz').value);
+  document.body.classList.toggle('halt', !on);
+  $('stop').textContent = on ? 'Stop clock' : 'Start clock';
+};
+$('stop').addEventListener('click', () => run(!timer));
+$('hz').addEventListener('input', () => { $('hzv').textContent = $('hz').value + ' Hz'; run(true); });
+show(); run(!matchMedia('(prefers-reduced-motion:reduce)').matches);
+
+/* ---- menu: hover or tap opens details under the bar, the page does not move ---- */
+const panel = $('panel'), items = all('nav a'), bar = document.querySelector('.bar');
+const copy = s => all(s).map(e => e.outerHTML).join('');
+const more = (id, t) => `<a class="more" href="#${id}">${t}</a>`;
+const card = (n, h, p) => `<div><b>${n}</b><h3>${h}</h3><p>${p}</p></div>`;
+const views = {
+  projects: () => `<div class="grid">${card('30,412,800', document.querySelector('.lifi h3').innerHTML, 'Pixels sent between two ZedBoards, 0 mismatches.')}${all('.row').map(r => card(r.querySelector('.fig').firstChild.data, r.querySelector('h3').innerHTML, r.querySelector('div p').innerHTML)).join('')}</div>` + more('projects', 'Go to full project details'),
+  experience: () => `<div class="two"><div>${copy('#experience .job')}</div>${copy('#experience dl')}</div>`,
+  certificates: () => copy('#certificates .cert'),
+  contact: () => copy('#contact .mail') + copy('#contact .links'),
+  resume: () => `<h3>RTL and FPGA design resume</h3><p>One page: AXI4 and MIPI CSI-2 projects, internship, tools and education.</p><a class="more" href="resume.pdf">Open the resume (PDF)</a>`
+};
+let open = '', pinned = false, wait = 0;
+const set = k => {
+  clearTimeout(wait);
+  if (k !== open) { panel.innerHTML = k ? views[k]() : ''; panel.scrollTop = 0; }
+  open = k; panel.hidden = !k; if (!k) pinned = false;
+  for (const a of items) a.setAttribute('aria-expanded', a.dataset.v === k);
+};
+const later = (k, ms) => { clearTimeout(wait); wait = setTimeout(set, ms, k); };
+for (const a of items) {
+  a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') later(a.dataset.v, 90); });
+  a.addEventListener('click', e => { e.preventDefault(); const k = a.dataset.v; if (pinned && open === k) set(''); else { set(k); pinned = true; } });
+}
+panel.addEventListener('pointerenter', () => clearTimeout(wait));
+bar.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !pinned) later('', 250); else clearTimeout(wait); });
+panel.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(set, 0, ''); });
+document.addEventListener('pointerdown', e => { if (open && !bar.contains(e.target)) set(''); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { items.find(a => a.dataset.v === open).focus(); set(''); } });
+}
+</script></body></html>
